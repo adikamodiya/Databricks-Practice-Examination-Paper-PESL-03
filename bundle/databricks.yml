@@ -1,0 +1,21 @@
+bundle:
+  name: sarathi-logistics-pesl03
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog for all pipeline tables
+    default: sarathi_pesl03
+  reference_date:
+    description: Business reference date used by the trusted and freight layers
+    default: '2026-11-30'
+  delivery_number:
+    description: Event delivery to ingest and validate (1, 2, or 3)
+    default: '1'
+
+targets:
+  dev:
+    default: true
+    mode: development

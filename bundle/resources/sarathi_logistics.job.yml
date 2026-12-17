@@ -1,0 +1,84 @@
+resources:
+  jobs:
+    sarathi_logistics_delivery_pipeline:
+      name: 'Sarathi Logistics Delivery Pipeline [${workspace.current_user.short_name}]'
+      description: 'Runs one event delivery through raw, trusted, driver-history, freight and billing layers with a 2% event quality gate and run audit.'
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: reference_date
+          default: ${var.reference_date}
+        - name: delivery_number
+          default: "3"
+      queue:
+        enabled: true
+      environments:
+        - environment_key: serverless
+          spec:
+            environment_version: '5'
+      tasks:
+        - task_key: ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/adikamodiya@gmail.com/Projects/Databricks-Practice-Examination-Paper-PESL-03/01_landing_ingestion
+            base_parameters:
+              catalog: '{{job.parameters.catalog}}'
+              reference_date: '{{job.parameters.reference_date}}'
+              event_delivery_no: '{{job.parameters.delivery_number}}'
+          max_retries: 2
+          min_retry_interval_millis: 30000
+          timeout_seconds: 1800
+
+        - task_key: trusted_layer
+          depends_on:
+            - task_key: ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/adikamodiya@gmail.com/Projects/Databricks-Practice-Examination-Paper-PESL-03/02_trusted_shipments_events
+            base_parameters:
+              catalog: '{{job.parameters.catalog}}'
+              reference_date: '{{job.parameters.reference_date}}'
+          max_retries: 2
+          min_retry_interval_millis: 30000
+          timeout_seconds: 1800
+
+        - task_key: event_quality_and_audit
+          depends_on:
+            - task_key: trusted_layer
+          environment_key: serverless
+          spark_python_task:
+            python_file: ../src/quality_audit.py
+            parameters:
+              - --catalog
+              - '{{job.parameters.catalog}}'
+              - --delivery-number
+              - '{{job.parameters.delivery_number}}'
+              - --reference-date
+              - '{{job.parameters.reference_date}}'
+              - --job-run-id
+              - '{{job.run_id}}'
+          # Deliberately no retry: a failed gate appends one audit row and stops this run.
+          max_retries: 0
+          timeout_seconds: 600
+
+        - task_key: driver_history
+          depends_on:
+            - task_key: event_quality_and_audit
+          notebook_task:
+            notebook_path: /Workspace/Users/adikamodiya@gmail.com/Projects/Databricks-Practice-Examination-Paper-PESL-03/03_driver_history
+            base_parameters:
+              catalog: '{{job.parameters.catalog}}'
+              reference_date: '{{job.parameters.reference_date}}'
+          max_retries: 2
+          min_retry_interval_millis: 30000
+          timeout_seconds: 1800
+
+        - task_key: business_model
+          depends_on:
+            - task_key: driver_history
+          notebook_task:
+            notebook_path: /Workspace/Users/adikamodiya@gmail.com/Projects/Databricks-Practice-Examination-Paper-PESL-03/04_freight_and_billing
+            base_parameters:
+              catalog: '{{job.parameters.catalog}}'
+              reference_date: '{{job.parameters.reference_date}}'
+          max_retries: 2
+          min_retry_interval_millis: 30000
+          timeout_seconds: 1800
