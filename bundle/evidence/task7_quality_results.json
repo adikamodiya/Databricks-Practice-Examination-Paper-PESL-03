@@ -1,0 +1,56 @@
+{
+  "model": "system.ai.meta-llama-3-3-70b-instruct",
+  "prompt_version": "v2",
+  "notes_processed": 116,
+  "failed_notes": 0,
+  "metrics": {
+    "eval_notes": 40.0,
+    "notes": 40.0,
+    "acc_exception_code": 1.0,
+    "acc_responsible_party": 1.0,
+    "acc_customer_contacted": 1.0,
+    "acc_reattempt_requested_date": 1.0,
+    "acc_all_fields": 1.0,
+    "english_notes": 22.0,
+    "english_acc_exception_code": 1.0,
+    "english_acc_responsible_party": 1.0,
+    "english_acc_customer_contacted": 1.0,
+    "english_acc_reattempt_requested_date": 1.0,
+    "english_acc_all_fields": 1.0,
+    "hinglish_notes": 18.0,
+    "hinglish_acc_exception_code": 1.0,
+    "hinglish_acc_responsible_party": 1.0,
+    "hinglish_acc_customer_contacted": 1.0,
+    "hinglish_acc_reattempt_requested_date": 1.0,
+    "hinglish_acc_all_fields": 1.0
+  },
+  "by_language": [
+    {
+      "language": "all",
+      "notes": 40,
+      "acc_exception_code": 1.0,
+      "acc_responsible_party": 1.0,
+      "acc_customer_contacted": 1.0,
+      "acc_reattempt_requested_date": 1.0,
+      "acc_all_fields": 1.0
+    },
+    {
+      "language": "english",
+      "notes": 22,
+      "acc_exception_code": 1.0,
+      "acc_responsible_party": 1.0,
+      "acc_customer_contacted": 1.0,
+      "acc_reattempt_requested_date": 1.0,
+      "acc_all_fields": 1.0
+    },
+    {
+      "language": "hinglish",
+      "notes": 18,
+      "acc_exception_code": 1.0,
+      "acc_responsible_party": 1.0,
+      "acc_customer_contacted": 1.0,
+      "acc_reattempt_requested_date": 1.0,
+      "acc_all_fields": 1.0
+    }
+  ]
+}

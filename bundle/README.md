@@ -11,3 +11,5 @@ The development bundle deploys the `sarathi_logistics_delivery_pipeline` job. It
 5. Inspect `DESCRIBE HISTORY sarathi_pesl03.silver.shipment_events` for the trusted-table history across those runs.
 
 The gate excludes duplicates because they are deduplicated rather than rejected. Final ordered runs passed with delivery 1: 0.36%, delivery 2: 0.41%, delivery 3: 1.47%, and repeated delivery 3: 1.47%. Evidence is recorded in `evidence/task5_run_evidence.md`.
+
+Task 7 (delivery exception intelligence, notebook `05_delivery_exception_ai` at the project root) writes its output tables to the `ai` schema. Its quality results and the Task 9 suitability judgement are recorded in `evidence/task7_delivery_exception_ai.md` and `evidence/task7_quality_results.json`.
