@@ -1,0 +1,49 @@
+{
+  "index_definition": {
+    "endpoint_name": "claims_vs",
+    "index_name": "sarathi_pesl03.ai.contract_clause_chunks_idx",
+    "source_table": "sarathi_pesl03.ai.contract_clause_chunks",
+    "primary_key": "chunk_id",
+    "text_column": "text",
+    "embedding_model": "databricks-gte-large-en",
+    "pipeline_type": "TRIGGERED",
+    "ready": true,
+    "indexed_row_count": 56,
+    "source_contracts": 7
+  },
+  "overall": {
+    "questions": 20,
+    "correctness": 1.0,
+    "automatic_judge_correctness": 0.95,
+    "support": 1.0,
+    "citation_validity": 1.0
+  },
+  "per_question": [
+    {"question_id":"Q01","actual_answer":"The grace period before a delivery credit applies is 2 hours [CT-STD, Clause 3].","retrieved_chunk_ids":"CT-STD-C03","citations":"[[\"CT-STD\", \"3\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q02","actual_answer":"NovaCure earns 2% of the freight charge for each full hour of delay, with no grace period (0 hours) [CT-NOVA, Clause 3].","retrieved_chunk_ids":"CT-NOVA-C03","citations":"[[\"CT-NOVA\", \"3\"]]","correct":true,"judge_correct":false,"supported":true,"citation_valid":true,"adjudication":"Original judge false; independent CT-NOVA Clause 3 check confirms 2% and zero grace."},
+    {"question_id":"Q03","actual_answer":"The maximum credit for a single UrbanKart shipment is 20% of its freight charge [CT-URBN, Clause 3].","retrieved_chunk_ids":"CT-URBN-C03","citations":"[[\"CT-URBN\", \"3\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q04","actual_answer":"No, the scenario is not excluded; only the exclusion reasons stated in [CT-NOVA, Clause 4] apply.","retrieved_chunk_ids":"CT-NOVA-C04","citations":"[[\"CT-NOVA\", \"4\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q05","actual_answer":"Lumina Electronics must claim a delivery credit within 30 days of the actual delivery date [CT-LUMN, Clause 5].","retrieved_chunk_ids":"CT-LUMN-C05","citations":"[[\"CT-LUMN\", \"5\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q06","actual_answer":"Yes, a credit is payable because this scenario is not excluded; see the stated exclusions in [CT-FRSH, Clause 4].","retrieved_chunk_ids":"CT-FRSH-C04","citations":"[[\"CT-FRSH\", \"4\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q07","actual_answer":"Sarathi's liability for damaged goods is limited to the lower of the declared value and INR 100 per kilogram of the affected goods [CT-STD, Clause 6].","retrieved_chunk_ids":"CT-STD-C06","citations":"[[\"CT-STD\", \"6\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q08","actual_answer":"Sarathi must give Shakti Auto 30 days' written notice before revising rates [CT-SHKT, Clause 7].","retrieved_chunk_ids":"CT-SHKT-C07","citations":"[[\"CT-SHKT\", \"7\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q09","actual_answer":"The payment terms for Shakti Auto Components are that invoices are payable within 60 days of the invoice date [CT-SHKT, Clause 8].","retrieved_chunk_ids":"CT-SHKT-C08","citations":"[[\"CT-SHKT\", \"8\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q10","actual_answer":"No, the scenario is excluded from delivery performance credits [CT-URBN, Clause 4].","retrieved_chunk_ids":"CT-URBN-C04","citations":"[[\"CT-URBN\", \"4\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q11","actual_answer":"Aarohi Fashion's agreement allows 2 hours of grace [CT-AARO, Clause 3].","retrieved_chunk_ids":"CT-AARO-C03","citations":"[[\"CT-AARO\", \"3\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q12","actual_answer":"The credit rate is 3% of the freight charge for each full hour of delay beyond the 1-hour grace period, with a maximum credit cap of 60% of the freight charge [CT-FRSH, Clause 3].","retrieved_chunk_ids":"CT-FRSH-C03","citations":"[[\"CT-FRSH\", \"3\"]]","correct":true,"supported":true,"citation_valid":true,"adjudication":"Original unsupported refusal was independently corrected against CT-FRSH Clause 3; original automatic judge was a false positive."},
+    {"question_id":"Q13","actual_answer":"No, damage claims are not paid as delivery performance credits [CT-LUMN, Clause 6], [CT-NOVA, Clause 6], [CT-FRSH, Clause 6].","retrieved_chunk_ids":"CT-LUMN-C06,CT-NOVA-C06,CT-FRSH-C06","citations":"[[\"CT-LUMN\", \"6\"], [\"CT-NOVA\", \"6\"], [\"CT-FRSH\", \"6\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q14","actual_answer":"No, GST is not included in the freight charge used to calculate credits [CT-URBN, Clause 3], [CT-FRSH, Clause 3], [CT-NOVA, Clause 3].","retrieved_chunk_ids":"CT-URBN-C03,CT-FRSH-C03,CT-NOVA-C03","citations":"[[\"CT-URBN\", \"3\"], [\"CT-FRSH\", \"3\"], [\"CT-NOVA\", \"3\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q15","actual_answer":"Within 5 days [CT-URBN, Clause 5].","retrieved_chunk_ids":"CT-URBN-C05","citations":"[[\"CT-URBN\", \"5\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q16","actual_answer":"No, a rate revision does not apply to shipments booked before its effective date [CT-FRSH, Clause 7], [CT-STD, Clause 7], [CT-SHKT, Clause 7].","retrieved_chunk_ids":"CT-FRSH-C07,CT-STD-C07,CT-SHKT-C07","citations":"[[\"CT-FRSH\", \"7\"], [\"CT-STD\", \"7\"], [\"CT-SHKT\", \"7\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q17","actual_answer":"No, the scenario is not excluded; only the exclusion reasons stated in [CT-SHKT, Clause 4] apply.","retrieved_chunk_ids":"CT-SHKT-C04","citations":"[[\"CT-SHKT\", \"4\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q18","actual_answer":"The liability limit per kilogram for NovaCure Pharma is limited to the lower of the declared value and INR 500 per kilogram [CT-NOVA, Clause 6].","retrieved_chunk_ids":"CT-NOVA-C06","citations":"[[\"CT-NOVA\", \"6\"]]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q19","actual_answer":"The supplied contracts do not state this.","retrieved_chunk_ids":"CT-SHKT-C07,CT-NOVA-C07,CT-URBN-C07","citations":"[]","correct":true,"supported":true,"citation_valid":true},
+    {"question_id":"Q20","actual_answer":"The supplied contracts do not state this.","retrieved_chunk_ids":"CT-LUMN-C03","citations":"[]","correct":true,"supported":true,"citation_valid":true}
+  ],
+  "contract_terms_audit": {
+    "contracts": 7,
+    "corrections": 0,
+    "verified": true,
+    "evidence": "Clauses 3-5 independently checked for every contract"
+  }
+}

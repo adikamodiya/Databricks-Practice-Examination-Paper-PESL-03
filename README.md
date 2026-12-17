@@ -30,6 +30,7 @@ Unity Catalog medallion pipeline for the Sarathi Logistics case study.
 03_driver_history          Task 3: driver SCD2 dimension
 04_freight_and_billing     Task 4: freight, KPIs, invoice reconciliation
 05_delivery_exception_ai   Task 7: driver-note exception extraction, quality eval, MLflow
+07_contract_knowledge_base Task 8: contract RAG, terms audit, 20-question eval, MLflow
 bundle/                    Task 5: Declarative Automation Bundle job
 data/                      sarathi_logistics_dataset.zip
 ```
@@ -37,6 +38,7 @@ data/                      sarathi_logistics_dataset.zip
 ## Models used (AI tasks)
 
 - **Task 7 (delivery exception intelligence)**: `system.ai.meta-llama-3-3-70b-instruct`, invoked from SQL with `ai_query` structured output (one call per note, response stored in `ai.driver_note_extract_raw`). The partner-powered `ai_extract` function is disabled in this workspace, so the built-in `ai_query` path is used instead. Quality against the 40 reference notes and the Task 9 suitability judgement are recorded in `bundle/evidence/task7_delivery_exception_ai.md`.
+- **Task 8 (contract knowledge base)**: the same model powers clause-grounded contract answers through `ai_query` and a managed Delta Sync Vector Search index. The 20-question evaluation, seven-contract terms audit, and trigger/sync limitation are recorded in `bundle/evidence/task8_contract_knowledge_base.md` and `task8_contract_knowledge_base_results.json`.
 
 ## Running
 
